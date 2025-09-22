@@ -1,0 +1,102 @@
+library IEEE;
+use IEEE.std_logic_1164.all;
+
+ENTITY test IS
+END test;
+
+ARCHITECTURE oi OF test IS
+    -- Component Declaration for the Unit Under Test (DUT)
+    COMPONENT somador_completo IS
+  Port( a : in std_logic;
+b : in std_logic;
+soma : out std_logic;
+c_out : out std_logic;
+c_in : in std_logic
+);
+    END COMPONENT;
+
+    -- Inputs and outputs for the testbench
+    signal a_in, b_in, soma_out, c_out, c_in : std_logic;
+
+
+BEGIN
+    -- Instantiate the DUT
+    DUT: somador_completo PORT MAP(
+ a_in, b_in, soma_out, c_out, c_in 
+    );
+
+    -- Stimulus process
+    stim_proc: process
+    begin
+        -- Test Case 1: 0 + 0 + 0 
+        a_in <= '0';
+        b_in <= '0';
+        c_in <= '0';
+        wait for 100 ns;
+        assert (soma_out = '0') report "Fail: 0 + 0 + 0" severity error;
+        assert (c_out = '0') report "Fail: 0 + 0 + 0" severity error;
+
+        -- Test Case 2: 0 + 1 + 0 
+        a_in <= '0';
+        b_in <= '1';
+         c_in <= '0';
+        wait for 100 ns;
+        assert (soma_out = '1') report "Fail: 0 + 1 + 0" severity error;
+         assert (c_out = '0') report "Fail: 0 + 1 + 0" severity error;
+
+        -- Test Case 3: 1 + 0 
+        a_in <= '1';
+        b_in <= '0';
+         c_in <= '0';
+        wait for 100 ns;
+        assert (soma_out = '1') report "Fail: 1 + 0" severity error;
+         assert (c_out = '0') report "Fail: 1 + 0 + 0" severity error;
+
+        -- Test Case 4: 1 + 1 + 0
+        a_in <= '1';
+        b_in <= '1';
+          c_in <= '0';
+        wait for 100 ns;
+        assert (soma_out = '0') report "Fail: 1 + 1 + 0" severity error;
+            assert (c_out = '1') report "Fail: 1 + 1 + 0" severity error;
+            
+            
+        -- Test Case 5: 0 + 0 + 1
+        a_in <= '0';
+        b_in <= '0';
+          c_in <= '1';
+        wait for 100 ns;
+        assert (soma_out = '1') report "Fail: 0 + 0 + 1" severity error;
+            assert (c_out = '0') report "Fail: 0 + 0 + 1" severity error;
+            
+            -- Test Case 6: 0 + 1 + 
+        a_in <= '0';
+        b_in <= '1';
+          c_in <= '1';
+        wait for 100 ns;
+        assert (soma_out = '0') report "Fail: 0 + 0 + 1" severity error;
+            assert (c_out = '1') report "Fail: 0 + 0 + 1" severity error;
+            
+-- Test Case 7: 1 + 0 + 1
+        a_in <= '1';
+        b_in <= '0';
+          c_in <= '1';
+        wait for 100 ns;
+        assert (soma_out = '0') report "Fail: 1 + 0 + 1" severity error;
+            assert (c_out = '1') report "Fail: 1 + 0 + 1" severity error;
+            
+            -- Test Case 8: 1 + 1 + 1
+        a_in <= '1';
+        b_in <= '1';
+          c_in <= '1';
+        wait for 100 ns;
+        assert (soma_out = '1') report "Fail: 0 + 0 + 1" severity error;
+            assert (c_out = '1') report "Fail: 0 + 0 + 1" severity error;
+
+        -- End of test
+        a_in <= '0';
+        b_in <= '0';
+        assert false report "Test finished successfully." severity note;
+        wait;
+    end process;
+END ARCHITECTURE oi;

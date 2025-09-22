@@ -1,0 +1,21 @@
+library IEEE;
+use IEEE.std_logic_1164.all;
+
+entity somador_completo is
+
+Port( a : in std_logic;
+b : in std_logic;
+soma : out std_logic;
+c_out : out std_logic;
+c_in : in std_logic
+);
+
+END somador_completo;
+
+ARCHITECTURE somador1 of somador_completo is
+begin
+
+soma<= a xor b xor c_in;
+c_out <= ((A xor B) and c_in) or (A and B);
+
+end somador1;
